@@ -28,6 +28,7 @@ Veri temizleme aşamasında iki şüpheli hücre eksik değer olarak işaretlenm
 
 - `2011-03-10` → `hum`
 - `2012-08-17` → `atemp`
+- 2011 ve 2012 yıllarındaki ortalama günlük kiralama sayıları Welch two-sample t-test ile karşılaştırılmıştır (t = -18.578, p = 1.048e-62). Test varsayımları altında fark istatistiksel olarak anlamlıdır. Günlük gözlemler zaman sıralı olduğundan sonuç dikkatli yorumlanmış ve nedensellik iddia edilmemiştir.
 
 Hiçbir satır silinmemiş ve eksik değerler imputasyonla doldurulmamıştır.
 
@@ -76,6 +77,8 @@ kullanılmıştır.
 
 `mnth` ve `weathersit` değişkenlerine one-hot encoding uygulanmıştır.
 
+Veriye dayalı özellik seçimini eğitim kümesiyle sınırlandırmak amacıyla `temp` ve `atemp` arasındaki korelasyon kronolojik train-test ayrımından sonra eğitim verisinde kontrol edilmiştir (r = 0.9967). Bu sonuç doğrultusunda `temp` tutulmuş, `atemp` model dışında bırakılmıştır.
+
 ### Kullanılmayan Özellikler
 
 - `casual` ve `registered`: `cnt` değerini doğrudan oluşturdukları için **target leakage**
@@ -103,6 +106,8 @@ Tarih aralıkları:
 - Test: `2012-08-08 → 2012-12-31`
 
 Rastgele split yerine kronolojik split kullanılarak gelecekteki gözlemlerin eğitim verisine karışması önlenmiştir.
+
+One-hot encoder yalnızca eğitim verisi üzerinde fit edilmiş ve test verisine aynı dönüşüm uygulanmıştır.
 
 ---
 
