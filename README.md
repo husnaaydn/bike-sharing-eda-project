@@ -38,6 +38,7 @@ Hiçbir satır silinmemiş ve eksik değerler imputasyonla doldurulmamıştır.
 Başlıca bulgular:
 
 - 2012 yılındaki ortalama günlük kiralama sayısı 2011'e göre yaklaşık **%64 daha yüksektir**.
+- Bu yıllar arası fark için Welch two-sample t-test uygulanmış ve fark istatistiksel olarak anlamlı bulunmuştur (`t ≈ -18.58`, `p < 0.05`). Günlük gözlemler zaman sıralı olduğundan sonuç tamamlayıcı istatistiksel kanıt olarak yorumlanmış, nedensellik iddia edilmemiştir.
 - Hava durumu kodu kötüleştikçe gözlenen günlük kiralama düzeyi azalmaktadır.
 - Mevsim kodları arasında belirgin kiralama düzeyi farklılıkları görülmüştür.
 - Aylık dağılımda Ocak düşük, Ocak–Haziran arasında yükselen, Haziran–Eylül döneminde yüksek kalan ve yıl sonuna doğru düşen bir desen görülmüştür.
@@ -76,6 +77,8 @@ kullanılmıştır.
 
 `mnth` ve `weathersit` değişkenlerine one-hot encoding uygulanmıştır.
 
+Feature-selection kararlarının test verisinden etkilenmemesi için kronolojik train-test ayrımı önce yapılmış; veri ilişkisine dayanan seçimler yalnızca training döneminde doğrulanmıştır. Özellikle `temp`–`atemp` arasındaki yüksek korelasyon training set üzerinde tekrar kontrol edilmiştir.
+
 ### Kullanılmayan Özellikler
 
 - `casual` ve `registered`: `cnt` değerini doğrudan oluşturdukları için **target leakage**
@@ -91,11 +94,13 @@ kullanılmıştır.
 
 Verinin zaman sırası korunmuştur.
 
-Eksik `hum` gözlemi yalnızca model tablosundan çıkarıldıktan sonra:
+Güvenilir olmadığı için eksik işaretlenen tek `hum` gözlemi yalnızca model tablosundan çıkarıldıktan sonra:
 
 - Model verisi: **730 gün**
 - Eğitim: **584 gün**
 - Test: **146 gün**
+
+Test dönemi feature selection veya preprocessing parametrelerini belirlemek için kullanılmamıştır.
 
 Tarih aralıkları:
 
