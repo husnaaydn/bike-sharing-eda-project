@@ -129,6 +129,39 @@ Gerçek ve tahmin değerleri karşılaştırıldığında model genel eğilimi t
 Residual analizinde de bazı dönemlerde sistematik fazla veya düşük tahminler görülmüştür.
 
 ---
+## Ek Model Değerlendirmeleri
+
+### Training–Test Karşılaştırması
+
+| Metrik | Training | Test |
+|---|---:|---:|
+| MAE | 530.92 | 895.12 |
+| MSE | 495088.39 | 1486276.25 |
+| RMSE | 703.63 | 1219.13 |
+| R² | 0.845 | 0.578 |
+
+Training ve test performansları arasında genelleme farkı
+gözlenmiştir. Bu fark overfitting olasılığına veya dönemsel
+veri farklılıklarına bağlı olabilir.
+
+### Time Series Cross-Validation
+
+Yalnızca eğitim kümesinde üç adet 60 günlük doğrulama
+dönemi kullanılmıştır.
+
+| Fold | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| 1 | 912.88 | 1176.69 | 0.341 |
+| 2 | 717.00 | 940.85 | 0.485 |
+| 3 | 812.67 | 998.76 | -0.453 |
+| Ortalama | 814.18 | 1038.77 | 0.125 |
+
+Her fold için preprocessing ve model eğitimi yeniden
+gerçekleştirilmiştir. Nihai test kümesi kullanılmamıştır.
+
+Genel EDA tüm veri setini kapsadığı için test döneminin
+tamamen bağımsız bir dış doğrulama veri seti olmadığı
+dikkate alınmalıdır.
 
 ## Model Katsayılarından Bazı Bulgular
 
